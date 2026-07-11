@@ -1,0 +1,19 @@
+{
+  "name": "linkup-bot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@discordjs/builders": "^1.14.1",
+    "discord.js": "^14.26.5",
+    "dotenv": "^17.4.2"
+  }
+}
