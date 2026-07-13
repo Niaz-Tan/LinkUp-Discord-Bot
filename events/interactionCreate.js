@@ -23,42 +23,42 @@ module.exports = {
         .setCustomId(`markModal_${presenter.id}`)
         .setTitle("📝 English Presentation Evaluation");
 
-      const pronunciation = new TextInputBuilder()
-        .setCustomId("pronunciation")
-        .setLabel("Pronunciation (0-2)")
+      const communication = new TextInputBuilder()
+        .setCustomId("communication")
+        .setLabel("Communication (0-10)")
         .setStyle(TextInputStyle.Short)
         .setRequired(true);
 
       const grammar = new TextInputBuilder()
         .setCustomId("grammar")
-        .setLabel("Grammar (0-2)")
+        .setLabel("Grammar (0-10)")
         .setStyle(TextInputStyle.Short)
         .setRequired(true);
 
       const fluency = new TextInputBuilder()
         .setCustomId("fluency")
-        .setLabel("Fluency (0-2)")
+        .setLabel("Fluency (0-10)")
         .setStyle(TextInputStyle.Short)
         .setRequired(true);
 
       const confidence = new TextInputBuilder()
         .setCustomId("confidence")
-        .setLabel("Confidence (0-2)")
+        .setLabel("Confidence (0-10)")
         .setStyle(TextInputStyle.Short)
         .setRequired(true);
 
-      const organization = new TextInputBuilder()
-        .setCustomId("organization")
-        .setLabel("Organization (0-2)")
+      const explanation = new TextInputBuilder()
+        .setCustomId("explanation")
+        .setLabel("Explanation (0-10)")
         .setStyle(TextInputStyle.Short)
         .setRequired(true);
 
       modal.addComponents(
-        new ActionRowBuilder().addComponents(pronunciation),
+        new ActionRowBuilder().addComponents(communication),
         new ActionRowBuilder().addComponents(grammar),
         new ActionRowBuilder().addComponents(fluency),
         new ActionRowBuilder().addComponents(confidence),
-        new ActionRowBuilder().addComponents(organization),
+        new ActionRowBuilder().addComponents(explanation),
       );
 
       return interaction.showModal(modal);
@@ -73,8 +73,8 @@ module.exports = {
       const presenterId = interaction.customId.split("_")[1];
       const presenter = await interaction.guild.members.fetch(presenterId);
 
-      const pronunciation = Number(
-        interaction.fields.getTextInputValue("pronunciation"),
+      const communication = Number(
+        interaction.fields.getTextInputValue("communication"),
       );
 
       const grammar = Number(interaction.fields.getTextInputValue("grammar"));
@@ -85,44 +85,44 @@ module.exports = {
         interaction.fields.getTextInputValue("confidence"),
       );
 
-      const organization = Number(
-        interaction.fields.getTextInputValue("organization"),
+      const explanation = Number(
+        interaction.fields.getTextInputValue("explanation"),
       );
 
       const total =
-        pronunciation + grammar + fluency + confidence + organization;
+        communication + grammar + fluency + confidence + explanation;
 
       // Helper to align table rows
       const row = (category, score) =>
         `│ ${category.padEnd(24)} │ ${score.padEnd(6)} │`;
 
       const table = [
-        "┌──────────────────────────┬────────┐",
-        "│ Category                 │ Score  │",
+        "┌──────────────────────────┬─────────┐",
+        "│ Category                 │ Score   │",
+        "├──────────────────────────┼─────────┤",
+        row("Communication", `${communication} / 10`),
+        row("Grammar", `${grammar} / 10`),
+        row("Fluency", `${fluency} / 10`),
+        row("Confidence", `${confidence} / 10`),
+        row("Explanation", `${explanation} / 10`),
         "├──────────────────────────┼────────┤",
-        row("Pronunciation", `${pronunciation} / 2`),
-        row("Grammar", `${grammar} / 2`),
-        row("Fluency", `${fluency} / 2`),
-        row("Confidence", `${confidence} / 2`),
-        row("Organization", `${organization} / 2`),
-        "├──────────────────────────┼────────┤",
-        row("TOTAL", `${total}/10`),
+        row("TOTAL", `${total}/50`),
         "└──────────────────────────┴────────┘",
       ].join("\n");
 
       let result = "";
       let color = "#5865F2";
 
-      if (total >= 9) {
+      if (total >= 45) {
         result = "🌟 Outstanding Presentation";
         color = "#57F287";
-      } else if (total >= 8) {
+      } else if (total >= 40) {
         result = "✨ Excellent Presentation";
         color = "#FEE75C";
-      } else if (total >= 7) {
+      } else if (total >= 35) {
         result = "👍 Good Presentation";
         color = "#FAA61A";
-      } else if (total >= 5) {
+      } else if (total >= 25) {
         result = "📖 Needs Improvement";
         color = "#ED4245";
       } else {
